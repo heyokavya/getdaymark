@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAYMARK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FAF9F7;--card:#fff;--fg:#171717;--mut:#6e6a67;--bd:#e9e4e0;--bur:#6d1835;--bur2:#451020;--bl:#f3e8eb;--bt:#6d1835;--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140a0e;--card:#1c0f14;--fg:#f4efec;--mut:#a89ea1;--bd:#33232a;--bl:#2b1320;--bt:#e0698b;--bur:#7a1d3e}}
+:root[data-theme="dark"]{--bg:#140a0e;--card:#1c0f14;--fg:#f4efec;--mut:#a89ea1;--bd:#33232a;--bl:#2b1320;--bt:#e0698b;--bur:#7a1d3e}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:fixed;top:0;bottom:0;left:0;width:232px;padding:30px 16px;border-right:1px solid var(--bd);background:var(--bg);z-index:5;overflow-y:auto}
+.bar{display:block}
+.wm{display:flex;align-items:center;gap:10px;font:700 21px var(--serif);letter-spacing:.07em;margin:0 0 30px 10px}
+.wm i{width:9px;height:22px;background:var(--bur);border-radius:2px 2px 2px 9px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:block;color:var(--mut);text-decoration:none;padding:9px 12px;border-radius:6px;font-weight:500;transition:background .15s,color .15s}
+nav a:hover{color:var(--fg);background:var(--bl)}
+nav a.on{color:var(--bt);background:var(--bl);font-weight:600;box-shadow:inset 3px 0 0 var(--bur)}
+nav a[href="#showcase"],nav a[href="#dashboard"]:last-child{margin-top:16px}
+main{margin-left:232px;padding:48px clamp(20px,5vw,64px) 100px}
+#app{max-width:940px}
+h1{font:600 30px/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
+h1.disp{font-size:46px;letter-spacing:-.02em}
+h2{font:600 17px var(--serif);margin:0 0 8px}
+p{margin:0 0 8px}.mut{color:var(--mut)}
+.crumb{color:var(--mut);font-size:12px;margin:0 0 8px}
+.date{font:italic 400 18px var(--serif);color:var(--mut);margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:22px;box-shadow:0 1px 2px rgba(23,23,23,.04)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:28px 0}
+.st{background:var(--card);padding:22px 20px}.st .mut{font-size:12px;margin-top:8px}
+.n{font:600 38px/1 var(--serif)}
+.btn{border:1px solid var(--fg);background:transparent;color:var(--fg);padding:7px 14px;border-radius:6px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--bl);border-color:var(--bur);color:var(--fg)}
+.btn.p,.btn.y{background:var(--bur);border-color:var(--bur);color:#fff}.btn.p:hover,.btn.y:hover{background:var(--bur2);border-color:var(--bur2);color:#fff}
+.btn.d{border-color:var(--bt);color:var(--bt)}.btn.sm{padding:4px 10px;font-size:12px}
+:focus-visible{outline:2px solid var(--bur);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:11px;border:1px solid var(--bd);padding:1px 8px;border-radius:4px;color:var(--mut)}
+.chip.on{background:var(--bl);border-color:var(--bl);color:var(--bt)}.chip.ok{background:var(--fg);color:var(--bg);border-color:var(--fg)}.chip.od{border-color:var(--bt);color:var(--bt)}
+.focus{background:var(--bur);color:#fff;border-radius:8px;padding:30px 34px;margin:8px 0 0}
+.fh{font:italic 16px var(--serif);opacity:.8;margin-bottom:14px}
+.focus h2{font:600 28px/1.2 var(--serif);margin:8px 0 10px}.focus p{color:rgba(255,255,255,.88)}.focus a{color:#fff}
+.focus .chip{border-color:rgba(255,255,255,.4);color:#fff}.focus .chip.y{background:#f3e8eb;border-color:#f3e8eb;color:#451020}
+.focus .btn{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}.focus .btn:hover{background:rgba(255,255,255,.14)}
+.focus .btn.y{background:#f3e8eb;border-color:#f3e8eb;color:#451020}.focus .btn.y:hover{background:#fff}
+.ft+.ft{border-top:1px solid rgba(255,255,255,.25);margin-top:20px;padding-top:20px}.ba{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.bar2{height:4px;background:var(--bd);border-radius:2px;overflow:hidden;margin:6px 0 12px}.bar2>i{display:block;height:100%;background:var(--bur)}
+.big{display:block;font:600 46px/1.1 var(--serif);color:var(--bt);margin:2px 0 14px}
+.up{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--bd)}.up:last-child{border:0}
+.ud{width:44px;text-align:center;flex:none}.ud b{display:block;font:600 24px/1 var(--serif)}.ud span{font-size:11px;color:var(--mut)}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;width:100%;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--bur);outline:none;box-shadow:0 0 0 3px var(--bl)}
+.tb input{flex:1;min-width:160px;width:auto}.tb select{width:auto}
+.row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--bd);transition:background .15s}
+.row:first-child{border-top:1px solid var(--bd)}.row:hover{background:rgba(243,232,235,.35)}
+.row.today{box-shadow:inset 3px 0 0 var(--bur);padding-left:16px}
+.rm{flex:1;min-width:220px}.rm b{font:600 16px var(--serif)}.ra{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.ra .btn{border-color:transparent;color:var(--mut)}.ra .btn:hover{border-color:var(--bd);color:var(--fg);background:var(--card)}.ra .btn.d{border-color:var(--bt);color:var(--bt)}
+.empty{background:var(--bl);border-radius:8px;padding:48px 24px;text-align:center;color:var(--mut)}
+.empty p{font:600 20px var(--serif);color:var(--fg);margin-bottom:14px}
+dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);width:min(580px,94vw);max-height:90vh;padding:28px;box-shadow:0 20px 60px rgba(69,16,32,.25)}
+dialog::backdrop{background:rgba(23,12,16,.5)}dialog h2{font-size:24px;margin-bottom:16px}
+.fl{display:block;margin-bottom:12px}.fl>span{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-bottom:4px}.fl.cb>span{display:inline;margin-right:8px}.fl.cb input{width:auto}
+.er{color:var(--bt);display:block}.fa{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;position:sticky;bottom:-28px;background:var(--card);padding:12px 0 4px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bur2);color:#fff;padding:9px 16px;border-radius:6px;display:none;z-index:9}
+.sh img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:10px;border:1px solid var(--bd)}
+ul{padding-left:18px;margin:0 0 8px}a{color:inherit}
+@media(max-width:860px){header{position:sticky;width:auto;padding:12px 16px 8px;border-right:0;border-bottom:1px solid var(--bd)}
+.wm{margin:0 0 8px}nav{flex-direction:row;overflow-x:auto}nav a{white-space:nowrap;padding:7px 10px}nav a.on{box-shadow:inset 0 -2px 0 var(--bur);border-radius:6px 6px 0 0}
+nav a[href="#showcase"]{margin:0;border:0;padding-top:7px}main{margin-left:0;padding:28px 16px 80px}h1.disp{font-size:36px}.focus{padding:22px 20px}.focus h2{font-size:24px}}
+@media(max-width:600px){.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="wm"><i></i>DAYMARK</span><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<dialog id="dlg"><div id="fm"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+<script>
+const KEY='mit.public.v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+const safe=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const PRI=['Low','Medium','High'];
+const ST={projects:['Idea','Planned','In Progress','Completed','Paused'],courses:['Approved','Not Started','In Progress','Completed','Postponed'],ideas:['Saved','Reviewing','Approved','Rejected'],skills:['Not Started','Practising','Paused'],schedule:['Planned','Started','Done','Skipped']};
+const DCAT=['Marketing case study','Campaign strategy','Dashboard','Website or app','Promotional video','Certificate or badge','Research report','Other'];
+const E={
+schedule:{l:'Schedule',o:'task',t:'title',s:'status',so:ST.schedule,d:'date',c:['cat','hours','date'],u:'desc',f:[['date','Date','date',1],['cat','Category',['Build','Course','Case study','Practice','Review','Rest']],['title','Task name','text',1],['hours','Estimated hours','num',1],['desc','Description','area'],['deliv','Expected deliverable','area'],['status','Status',ST.schedule]]},
+projects:{l:'Projects',o:'project',t:'name',s:'status',so:ST.projects,d:'target',c:['category','priority','target','hours'],u:'description',pub:['name','description','category','status','links'],f:[['name','Project name','text',1],['description','Description','area'],['category','Category','text'],['priority','Priority',PRI],['status','Status',ST.projects],['progress','Progress (%)','num'],['hours','Estimated hours','num'],['start','Start date','date'],['target','Target date','date'],['deliverables','Deliverables','area'],['notes','Private notes','area'],['links','Relevant link','url'],['public','Show in public view','bool']]},
+courses:{l:'Courses',o:'course',t:'title',s:'status',so:ST.courses,d:'start',c:['provider','priority','spent'],u:'skills',pub:['title','provider','status','cert'],f:[['title','Course title','text',1],['provider','Provider','text'],['url','Course link','url'],['duration','Estimated duration','text'],['spent','Actual hours spent','num'],['priority','Priority',PRI],['status','Status',ST.courses],['start','Start date','date'],['done','Completion date','date'],['cert','Certificate or badge link','url'],['skills','Skills gained','area'],['notes','Private notes','area'],['public','Show in public view','bool']]},
+skills:{l:'Skills',o:'skill area',t:'name',s:'status',so:ST.skills,d:'last',c:['hours','last'],u:'output',f:[['name','Skill area','text',1],['output','Output of the next practice session','text',1],['hours','Estimated hours per session','num'],['status','Status',ST.skills],['last','Last practised','date'],['focus','Focus','area'],['notes','Notes','area']]},
+ideas:{l:'Idea vault',o:'idea',t:'title',s:'status',so:ST.ideas,c:['category','value','effort'],u:'description',f:[['title','Idea title','text',1],['description','Description','area'],['source','Source','text'],['category','Category','text'],['value','Potential value',PRI],['effort','Estimated effort','text'],['status','Status',ST.ideas]]},
+deliverables:{l:'Deliverables',o:'deliverable',t:'title',s:'category',so:DCAT,d:'done',dd:-1,c:['done'],u:'description',f:[['title','Title','text',1],['description','Description','area'],['category','Category',DCAT],['done','Completion date','date'],['url','Link','url'],['img','Preview image link','url'],['public','Show in public view','bool']]}
+};
+const NAV=[['dashboard','Dashboard'],['schedule','Schedule'],['projects','Projects'],['courses','Courses'],['skills','Skills'],['ideas','Idea vault'],['deliverables','Deliverables'],['data','Data'],['showcase','Public view']];
+function seed(){
+ return{meta:{tagline:'',role:'',demo:'',repo:''},schedule:[],projects:[],courses:[],skills:[],ideas:[],deliverables:[]};
+}
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.projects||!D.schedule)D=seed();
+const F={};let armed='',cur={},pending=null,tt;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Could not save in this browser. Export a backup.')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
+persist();
+const chip=(t,c='')=>`<span class="chip ${c}">${esc(t)}</span>`;
+const stc=s=>['In Progress','Started','Practising'].includes(s)?'on':['Completed','Done'].includes(s)?'ok':'';
+const B=(a,l,k,id,v,c='')=>`<button class="btn sm ${c}" data-a="${a}" data-k="${k}" data-id="${id}"${v?` data-v="${v}"`:''}>${l}</button>`;
+const open=x=>['Planned','Started'].includes(x.status);
+const cnt=(k,v)=>D[k].filter(r=>r.status===v).length;
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
+function csv(k){const h=E[k].f.map(f=>f[0]),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '\ufeff'+[h.join(','),...D[k].map(r=>h.map(x=>q(r[x])).join(','))].join('\r\n')}
+function pubData(){const pick=(r,ks)=>Object.fromEntries(ks.map(x=>[x,r[x]]));return{meta:D.meta,projects:D.projects.filter(r=>r.public).map(r=>pick(r,E.projects.pub)),courses:D.courses.filter(r=>r.public).map(r=>pick(r,E.courses.pub)),deliverables:D.deliverables.filter(r=>r.public).map(r=>pick(r,['title','description','category','done','url','img']))}}
+
+function taskBlock(x){const t=iso(new Date());return `<div class="ft"><div class="chips">${chip(x.cat,'y')}${chip('Est. '+x.hours+'h','w')}${chip(x.status,'w')}${x.date!==t?chip(fmt(x.date),'w'):''}</div><h2>${esc(x.title)}</h2>${x.desc?`<p>${esc(x.desc)}</p>`:''}${x.deliv?`<p><b>Expected deliverable:</b> ${esc(x.deliv)}</p>`:''}<div class="ba">${x.status==='Planned'?B('st','Start','schedule',x.id,'Started','y'):''}${open(x)?B('st','Mark complete','schedule',x.id,'Done','y')+B('mv','Move to next day','schedule',x.id):B('st','Reopen','schedule',x.id,'Planned')}</div></div>`}
+function dash(){
+ const t=iso(new Date()),S=D.schedule,bd=(a,b)=>a.date<b.date?-1:1;
+ const td=S.filter(x=>x.date===t&&x.status!=='Skipped').sort(bd),up=S.filter(x=>x.date>t&&open(x)).sort(bd),od=S.filter(x=>x.date<t&&open(x)).length;
+ const hr=new Date().getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',foc=td.length?td:up.slice(0,1),ds=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const pc=(n,d)=>d?Math.round(n/d*100):0,sp=pc(S.filter(x=>x.status==='Done').length,S.filter(x=>x.status!=='Skipped').length),cp=pc(cnt('courses','Completed'),D.courses.filter(x=>x.status!=='Postponed').length),pp=pc(cnt('projects','Completed'),D.projects.length),ov=Math.round((sp+cp+pp)/3);
+ const bar=(l,v)=>`<div class="mut">${l}: ${v}%</div><div class="bar2"><i style="width:${v}%"></i></div>`;
+ const stat=(n,l)=>`<div class="st"><div class="n">${n}</div><div class="mut">${l}</div></div>`;
+ const ready=D.deliverables.filter(ready1).length;
+ return `<p class="crumb">Dashboard</p><h1 class="disp">${gr}.</h1><p class="date">${esc(ds)}</p>
+ <section class="focus"><div class="fh"><span>Today's focus</span></div>${foc.length?(td.length?'':`<p>Nothing is scheduled today. Next up:</p>`)+foc.map(taskBlock).join(''):`<p>Nothing is scheduled today and no tasks are coming up.</p><a class="btn y" href="#schedule">Plan a task</a>`}${od?`<p style="margin-top:14px">${od} earlier task${od>1?'s are':' is'} still open. <a href="#schedule">Review in Schedule</a></p>`:''}</section>
+ <div class="g3">${stat(D.projects.length,'Total projects')}${stat(cnt('courses','Approved'),'Approved courses')}${stat(cnt('courses','In Progress'),'Courses in progress')}${stat(cnt('courses','Completed'),'Completed courses')}${stat(cnt('projects','Completed'),'Completed projects')}${stat(D.deliverables.length,`Portfolio deliverables (${ready} ready to showcase)`)}</div>
+ <div class="g2"><div class="card"><h2>Overall progress: <span class="big">${ov}%</span></h2><div class="bar2"><i style="width:${ov}%"></i></div>${bar('Schedule tasks done',sp)}${bar('Courses completed',cp)}${bar('Projects completed',pp)}</div>
+ <div class="card"><h2>Upcoming tasks</h2>${up.length?up.slice(0,5).map(x=>`<div class="up"><div class="ud"><b>${new Date(x.date+'T00:00:00').getDate()}</b><span>${new Date(x.date+'T00:00:00').toLocaleDateString(undefined,{month:'short'})}</span></div><div><div>${esc(x.title)}</div><div class="mut">Est. ${x.hours}h, ${esc(x.cat)}</div></div></div>`).join(''):'<p class="mut">No upcoming tasks. Add one in Schedule.</p>'}</div></div>`}
+function ready1(r){return r.public&&r.description&&r.done&&(r.url||r.img)}
+function rows(k){
+ const e=E[k],st=F[k],t=iso(new Date()),q=st.q.toLowerCase();
+ let a=D[k].filter(r=>(!st.f||r[e.s]===st.f)&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));
+ if(st.s==='t')a.sort((x,y)=>String(x[e.t]).localeCompare(y[e.t]));
+ else if(st.s==='s')a.sort((x,y)=>e.so.indexOf(x[e.s])-e.so.indexOf(y[e.s]));
+ else if(e.d)a.sort((x,y)=>(!x[e.d]-!y[e.d])||String(x[e.d]).localeCompare(y[e.d])*(e.dd||1));
+ if(!a.length)return D[k].length?`<div class="empty">Nothing matches these filters. Clear the search or filter.</div>`:`<div class="empty"><p>No ${e.l.toLowerCase()} yet.</p><button class="btn p" data-a="add" data-k="${k}">Add your first ${e.o}</button></div>`;
+ return a.map(r=>{
+  const ch=[];if(r[e.s])ch.push(chip(r[e.s],stc(r[e.s])));
+  e.c.forEach(c=>{const v=r[c];if(v===''||v==null)return;const f=e.f.find(x=>x[0]===c);ch.push(chip(c==='hours'?'Est. '+v+'h':c==='spent'?v+'h spent':f&&f[2]==='date'?fmt(v):v))});
+  if(k==='schedule'){if(r.date===t)ch.push(chip('Today','on'));else if(r.date<t&&open(r))ch.push(chip('Overdue','od'))}
+  if(k==='projects'&&r.public)ch.push(chip('Public'));if(k==='courses'&&r.public)ch.push(chip('Public'));
+  if(k==='deliverables'){ch.push(chip(r.public?'Public':'Private'));if(ready1(r))ch.push(chip('Ready to showcase','on'))}
+  const link=safe(r.url||r.links||r.cert);
+  const ex=k==='schedule'?(r.status==='Planned'?B('st','Start',k,r.id,'Started'):'')+(open(r)?B('st','Complete',k,r.id,'Done')+B('mv','+1 day',k,r.id):B('st','Reopen',k,r.id,'Planned')):'';
+  const pg=k==='projects'&&r.progress>0?`<div class="bar2"><i style="width:${Math.min(100,r.progress)}%"></i></div>`:'';
+  return `<div class="row${r.date===t?' today':''}"><div class="rm"><b>${esc(r[e.t])}</b><div class="chips">${ch.join('')}</div>${r[e.u]?`<p class="mut">${esc(r[e.u])}</p>`:''}${k==='schedule'&&r.deliv?`<p class="mut">Deliverable: ${esc(r.deliv)}</p>`:''}${pg}</div><div class="ra">${ex}${link?`<a class="btn sm" href="${link}" target="_blank" rel="noopener">Open link</a>`:''}${B('edit','Edit',k,r.id)}${B('del',armed===r.id?'Confirm delete':'Delete',k,r.id,'',armed===r.id?'d':'')}</div></div>`}).join('')}
+function list(k){const e=E[k],st=F[k]||(F[k]={q:'',f:'',s:'d'});
+ return `<h1>${e.l}</h1><div class="tb"><input type="search" placeholder="Search ${e.l.toLowerCase()}" aria-label="Search" data-f="q" data-k="${k}" value="${esc(st.q)}"><select aria-label="Filter" data-f="f" data-k="${k}"><option value="">All</option>${e.so.map(o=>`<option${o===st.f?' selected':''}>${esc(o)}</option>`).join('')}</select><select aria-label="Sort" data-f="s" data-k="${k}"><option value="d"${st.s==='d'?' selected':''}>Default order</option><option value="t"${st.s==='t'?' selected':''}>Name A to Z</option><option value="s"${st.s==='s'?' selected':''}>Status</option></select><button class="btn p" data-a="add" data-k="${k}">Add ${e.o}</button></div><div id="rows">${rows(k)}</div>`}
+function data(){const m=D.meta;
+ return `<h1>Data</h1><p class="mut">Everything is stored in this browser only. Export a backup regularly.</p>
+ <div class="g2"><div class="card"><h2>Backup and restore</h2><div class="ba"><button class="btn p" data-a="exp">Export JSON backup</button><button class="btn" data-a="imp">Import JSON backup</button></div><div id="pend"></div></div>
+ <div class="card"><h2>Export as CSV</h2><div class="ba">${Object.keys(E).map(k=>`<button class="btn sm" data-a="csv" data-k="${k}">${E[k].l}</button>`).join('')}</div></div></div>
+ <div class="card"><h2>Public view details</h2>${[['tagline','Short description'],['role','Your role and contribution'],['demo','Live demo link (add only when it exists)'],['repo','Repository link (add only when it exists)']].map(([x,l])=>`<label class="fl"><span>${l}</span><input data-f="meta" data-m="${x}" value="${esc(m[x])}"></label>`).join('')}</div>
+ <p style="margin-top:16px">${B('reset',armed==='reset'?'Confirm: delete all data':'Clear all data','', 'reset','',armed==='reset'?'d':'')}</p>`}
+function showcase(){const p=pubData(),m=p.meta,L=(u,l)=>safe(u)?`<a class="btn sm" href="${safe(u)}" target="_blank" rel="noopener">${l}</a> `:'';
+ const card=(h,c,d,u,img)=>`<div class="card sh">${safe(img)?`<img src="${safe(img)}" alt="Preview of ${esc(h)}">`:''}<h2>${esc(h)}</h2><div class="chips">${c.filter(Boolean).map(x=>chip(x)).join('')}</div>${d?`<p class="mut">${esc(d)}</p>`:''}${L(u,'View')}</div>`;
+ const sec=(t,a)=>a.length?`<h2 style="margin-top:24px">${t}</h2><div class="g2">${a.join('')}</div>`:'';
+ return `<h1 class="disp">DAYMARK</h1><p class="mut">Master Implementation Tracker</p><p>${esc(m.tagline||'A local-first command centre for courses, projects, skills and portfolio work.')}</p>${m.role?`<p><b>My role:</b> ${esc(m.role)}</p>`:''}<p>${L(m.demo,'Live demo')}${L(m.repo,'Repository')}</p>
+ <div class="g2"><div class="card"><h2>Features</h2><ul><li>Daily schedule with a Today's focus view</li><li>Editable projects, courses, skills, ideas and deliverables</li><li>Search, filter and sort on every list</li><li>JSON backup and restore, CSV export</li><li>Public view that shows only records marked public</li></ul></div><div class="card"><h2>Technology</h2><ul><li>HTML, CSS and vanilla JavaScript in a single file</li><li>Browser localStorage, no server or account</li></ul></div></div>
+ ${sec('Deliverables',p.deliverables.map(r=>card(r.title,[r.category,fmt(r.done)],r.description,r.url,r.img)))}${sec('Projects',p.projects.map(r=>card(r.name,[r.category,r.status],r.description,r.links)))}${sec('Courses',p.courses.map(r=>card(r.title,[r.provider,r.status],'',r.cert)))}
+ ${p.deliverables.length+p.projects.length+p.courses.length?'':'<div class="empty">Nothing is public yet. Turn on "Show in public view" for a record to list it here.</div>'}
+ <p style="margin-top:20px"><button class="btn sm" data-a="pj">Export public data (JSON)</button></p>`}
+function render(){
+ const v=location.hash.slice(1)||'dashboard',pub=v==='showcase';
+ $('#nav').innerHTML=pub?'<a href="#dashboard">Exit public view</a>':NAV.map(([k,l])=>`<a href="#${k}"${k===v?' class="on"':''}>${l}</a>`).join('');
+ $('#app').innerHTML=pub?showcase():v==='data'?data():E[v]?list(v):dash();window.scrollTo(0,0)}
+function openForm(k,id){const e=E[k],r=id?D[k].find(x=>x.id===id):{};cur={k,id};if(!id&&k==='schedule')r.date=iso(new Date());
+ $('#fm').innerHTML=`<h2>${id?'Edit':'Add'} ${e.o}</h2>`+e.f.map(([key,l,t,req])=>{const v=r[key]??(t==='bool'?false:'');let i;
+  if(t==='area')i=`<textarea name="${key}" rows="3">${esc(v)}</textarea>`;
+  else if(Array.isArray(t))i=`<select name="${key}">${t.map(o=>`<option${o===(v||t[0])?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else if(t==='bool')i=`<input type="checkbox" name="${key}"${v?' checked':''}>`;
+  else i=`<input name="${key}" type="${t==='num'?'number':t==='date'?'date':'text'}"${t==='num'?' min="0" step="any"':''} value="${esc(v)}">`;
+  return `<label class="fl${t==='bool'?' cb':''}"><span>${esc(l)}${req?' *':''}</span>${i}<small class="er" data-e="${key}"></small></label>`}).join('')+`<div class="fa"><button class="btn" data-a="close">Cancel</button><button class="btn p" data-a="save">Save</button></div>`;
+ $('#dlg').showModal()}
+function save(){const e=E[cur.k],o={},er={};
+ e.f.forEach(([key,l,t,req])=>{const el=$('#fm [name="'+key+'"]');let v=t==='bool'?el.checked:el.value.trim();
+  if(req&&v==='')er[key]='Required';
+  else if(t==='url'&&v&&!/^https?:\/\/\S+\.\S+/i.test(v))er[key]='Enter a full link starting with https://';
+  else if(t==='num'&&v!==''){const n=Number(v);if(isNaN(n)||n<0)er[key]='Enter a number, 0 or more';else if(key==='progress'&&n>100)er[key]='Maximum is 100';else v=n}
+  o[key]=v});
+ const end=o.target||o.done;if(o.start&&end&&end<o.start)er[o.target?'target':'done']='Must be on or after the start date';
+ document.querySelectorAll('#fm .er').forEach(x=>x.textContent=er[x.dataset.e]||'');
+ if(Object.keys(er).length){const f=$('#fm .er:not(:empty)');if(f)f.scrollIntoView({block:'center'});return}
+ if(cur.id)Object.assign(D[cur.k].find(x=>x.id===cur.id),o);else D[cur.k].push({id:uid(),...o});
+ persist();$('#dlg').close();render();toast('Saved')}
+const find=(k,id)=>D[k].find(x=>x.id===id);
+const A={
+ add:b=>openForm(b.dataset.k),edit:b=>openForm(b.dataset.k,b.dataset.id),close:()=>$('#dlg').close(),save,
+ del(b){const{k,id}=b.dataset;if(armed===id){D[k]=D[k].filter(x=>x.id!==id);armed='';persist();render();toast('Deleted')}else{armed=id;$('#rows').innerHTML=rows(k)}},
+ st(b){const r=find(b.dataset.k,b.dataset.id);r.status=b.dataset.v;persist();render();toast(r.status==='Done'?'Marked complete':'Updated')},
+ mv(b){const r=find(b.dataset.k,b.dataset.id),d=new Date(r.date+'T00:00:00');d.setDate(d.getDate()+1);r.date=iso(d);persist();render();toast('Moved to '+fmt(r.date))},
+ csv:b=>dl(b.dataset.k+'-'+iso(new Date())+'.csv',csv(b.dataset.k),'text/csv'),
+ exp:()=>dl('tracker-backup-'+iso(new Date())+'.json',JSON.stringify(D,null,2),'application/json'),
+ pj:()=>dl('tracker-public-'+iso(new Date())+'.json',JSON.stringify(pubData(),null,2),'application/json'),
+ imp:()=>$('#imp').click(),
+ apply(){if(!pending)return;try{localStorage.setItem(KEY+'.backup',JSON.stringify(D))}catch(e){}D=pending;pending=null;persist();render();toast('Backup restored')},
+ reset(){if(armed==='reset'){D=seed();armed='';persist();render();toast('All data cleared')}else{armed='reset';render()}}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a!=='del'&&a!=='reset')armed='';A[a]&&A[a](b)});
+document.addEventListener('input',ev=>{const t=ev.target,f=t.dataset.f;if(!f)return;
+ if(f==='meta'){D.meta[t.dataset.m]=t.value.trim();persist();return}
+ F[t.dataset.k][f]=t.value;$('#rows').innerHTML=rows(t.dataset.k)});
+$('#imp').addEventListener('change',ev=>{const file=ev.target.files[0];ev.target.value='';if(!file)return;
+ const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);
+  if(!j||typeof j!=='object'||!['schedule','projects','courses','skills','ideas','deliverables'].every(k=>Array.isArray(j[k])))throw 0;
+  j.meta=j.meta||{};['schedule','projects','courses','skills','ideas','deliverables'].forEach(k=>{j[k]=j[k].filter(r=>r&&typeof r==='object').map(r=>({...r,id:r.id||uid()}))});pending=j;const n=['schedule','projects','courses','skills','ideas','deliverables'].reduce((s,k)=>s+j[k].length,0);
+  $('#pend').innerHTML=`<p style="margin-top:10px">This backup has ${n} records. Restoring replaces your current data (a copy is kept in this browser). </p><button class="btn y" data-a="apply">Restore this backup</button>`}
+  catch(e){toast('That file is not a valid tracker backup (JSON).')}};rd.readAsText(file)});
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
